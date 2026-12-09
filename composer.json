@@ -43,5 +43,8 @@
         "handle": "user-group-field",
         "changelogUrl": "https://raw.githubusercontent.com/verbb/user-group-field/craft-5/CHANGELOG.md",
         "class": "verbb\\usergroupfield\\UserGroupField"
+    },
+    "config": {
+        "sort-packages": true
     }
 }

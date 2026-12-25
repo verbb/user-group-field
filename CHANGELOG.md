@@ -5,6 +5,7 @@
 ### Fixed
 - Fixed being unable to query elements by a user group's UID when the field uses the Dropdown or Radio buttons mode.
 - Fixed cached user groups not being refreshed after a user group is added, changed or deleted.
+- Fixed an error when getting cached user groups from the command line, such as in a console command or queue job.
 
 ## 4.0.4 - 2026-10-28
 

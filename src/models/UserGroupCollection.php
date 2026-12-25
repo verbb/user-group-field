@@ -91,8 +91,13 @@ class UserGroupCollection extends Model
             if ($allGroups === false) {
                 $allGroups = $this->_getUserGroups();
 
+                $request = Craft::$app->getRequest();
+
+                // Console requests don't have a URL
+                $dependency = $request->getIsConsoleRequest() ? null : new TagDependency(['tags' => ['url:' . $request->getUrl()]]);
+
                 // Doesn't expire, but the plugin clears it whenever a user group is saved or deleted
-                $cacheService->set($cacheKey, $allGroups, 0, new TagDependency(['tags' => ['url:' . Craft::$app->getRequest()->getUrl()]]));
+                $cacheService->set($cacheKey, $allGroups, 0, $dependency);
             }
         } else {
             $allGroups = $this->_getUserGroups();

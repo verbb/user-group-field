@@ -14,6 +14,7 @@ use craft\helpers\Db;
 use craft\helpers\ElementHelper;
 use craft\helpers\Html;
 use craft\helpers\Json;
+use craft\helpers\StringHelper;
 use craft\models\UserGroup;
 
 use yii\db\Schema;
@@ -75,7 +76,35 @@ class UserGroupField extends Field implements PreviewableFieldInterface
             return $negate ? ['not', $condition] : $condition;
         }
 
-        return parent::queryCondition($instances, $value, $params);
+        $param = QueryParam::parse($value);
+        $uids = array_filter($param->values, fn(mixed $val) => is_string($val) && StringHelper::isUUID($val));
+
+        // Anything other than a group UID is compared with the stored text as-is
+        if (!$uids || isset($param->values['value'])) {
+            return parent::queryCondition($instances, $value, $params);
+        }
+
+        // The other modes also store an array of UIDs, but content saved by older versions can be a plain UID, which
+        // isn't valid JSON. Check the text for either, rather than using a JSON condition that fails for a plain UID.
+        $negate = $param->operator === QueryParam::NOT;
+        $condition = [$negate ? QueryParam::AND : $param->operator];
+        $valueSql = static::valueSql($instances);
+
+        foreach ($param->values as $key => $val) {
+            $valCondition = Db::parseParam($valueSql, [$negate ? QueryParam::NOT : QueryParam::OR, $val], columnType: Schema::TYPE_JSON);
+
+            if (isset($uids[$key])) {
+                $inArray = ['like', $valueSql, '"' . $val . '"'];
+
+                $valCondition = $negate
+                    ? ['and', $valCondition, ['or', [$valueSql => null], ['not', $inArray]]]
+                    : ['or', $valCondition, $inArray];
+            }
+
+            $condition[] = $valCondition;
+        }
+
+        return $condition;
     }
 
 

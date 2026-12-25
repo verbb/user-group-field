@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Fixed being unable to query elements by a user group's UID when the field uses the Dropdown or Radio buttons mode.
+
 ## 4.0.4 - 2026-10-28
 
 ### Added

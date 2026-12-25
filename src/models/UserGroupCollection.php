@@ -91,7 +91,7 @@ class UserGroupCollection extends Model
             if ($allGroups === false) {
                 $allGroups = $this->_getUserGroups();
 
-                // Store the result in cache based on the url - will be cleard on entry save
+                // Doesn't expire, but the plugin clears it whenever a user group is saved or deleted
                 $cacheService->set($cacheKey, $allGroups, 0, new TagDependency(['tags' => ['url:' . Craft::$app->getRequest()->getUrl()]]));
             }
         } else {

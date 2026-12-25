@@ -32,6 +32,12 @@ To get only the first group:
 {% endif %}
 ```
 
+To get only the UIDs of the selected groups, without loading the groups themselves:
+
+```twig
+{% set groupUids = entry.userGroupFieldHandle.getGroupIds() %}
+```
+
 To check if the current user is in any of the groups selected:
 
 ```twig
@@ -59,7 +65,7 @@ You can also query a User Group Field using the `uid` of a user group.
 ```
 
 ## Caching
-When you render this field across many entries, you can enable caching of the available user groups. Pass `true` as the cache argument in Twig:
+When you render this field across many entries, you can enable caching of the available user groups. The cached list is refreshed whenever a user group is saved or deleted. Pass `true` as the cache argument in Twig:
 
 ```twig
 {% set groups = entry.userGroupFieldHandle.getGroups(true) %}

@@ -43,7 +43,7 @@ class UserGroupCollection extends Model
         return $this->_groups;
     }
 
-    public function inGroup(User $user = null, bool $cache = false): bool
+    public function inGroup(?User $user = null, bool $cache = false): bool
     {
         if (!$user) {
             return false;
@@ -61,7 +61,7 @@ class UserGroupCollection extends Model
         return $inGroup;
     }
 
-    public function canAccess(User $user = null, bool $cache = false): bool
+    public function canAccess(?User $user = null, bool $cache = false): bool
     {
         if (!$user) {
             return false;

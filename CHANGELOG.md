@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+- Fixed code that’s deprecated in PHP 8.4 and later.
+
 ## 4.0.5 - 2026-12-28
 
 ### Fixed

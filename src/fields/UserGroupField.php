@@ -119,7 +119,7 @@ class UserGroupField extends Field implements PreviewableFieldInterface
     // Public Methods
     // =========================================================================
 
-    public function normalizeValue(mixed $value, ElementInterface $element = null): mixed
+    public function normalizeValue(mixed $value, ?ElementInterface $element = null): mixed
     {
         if (is_string($value) && !empty($value)) {
             $value = Json::decodeIfJson($value);
@@ -138,7 +138,7 @@ class UserGroupField extends Field implements PreviewableFieldInterface
         ]);
     }
 
-    public function serializeValue(mixed $value, ElementInterface $element = null): mixed
+    public function serializeValue(mixed $value, ?ElementInterface $element = null): mixed
     {
         $value = $value->getGroupIds();
 
